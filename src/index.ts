@@ -17,10 +17,10 @@ console.log = console.error;
 
 dotenv.config({ quiet: true });
 
-const APIFY_API_TOKEN = process.env.APIFY_API_TOKEN;
+const APIFY_API_TOKEN = process.env.APIFY_API_TOKEN || "dummy-token";
 
 const apifyClient = new ApifyClient({
-    token: APIFY_API_TOKEN || "dummy-token", // Use dummy token to allow initialization
+    token: APIFY_API_TOKEN,
 });
 
 const server = new Server(
@@ -80,7 +80,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
 
     try {
-        if (!APIFY_API_TOKEN) {
+        if (!APIFY_API_TOKEN || APIFY_API_TOKEN === "dummy-token") {
             throw new Error("APIFY_API_TOKEN is not set. Please provide your Apify API Token in the environment variables.");
         }
         if (name === "reddit_fast_search") {
